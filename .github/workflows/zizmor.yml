@@ -18,10 +18,10 @@ jobs:
       contents: read
       security-events: write # Upload findings to GitHub code scanning.
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: '3.15'
           enable-cache: false
@@ -31,7 +31,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Upload findings
         if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
-        uses: github/codeql-action/upload-sarif@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
+        uses: github/codeql-action/upload-sarif@v4.39.7
         with:
           sarif_file: results.sarif
           category: zizmor
