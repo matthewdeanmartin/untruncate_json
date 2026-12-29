@@ -35,3 +35,9 @@ jobs:
         with:
           sarif_file: results.sarif
           category: zizmor
+
+      # SARIF output never fails the job, so audit again for the exit code.
+      - name: Fail on findings
+        run: uv run --frozen --only-group security zizmor --persona pedantic --no-ignores --strict-collection .github/workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
